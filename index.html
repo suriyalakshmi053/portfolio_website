@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suriyalakshmi M | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ================= MOVING LIGHT EFFECT ================= */
+.moving-light {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: moveLight 15s linear infinite;
+}
+@keyframes moveLight {
+  0% { transform: translate(0,0) rotate(0deg); }
+  50% { transform: translate(20%,20%) rotate(180deg); }
+  100% { transform: translate(0,0) rotate(360deg); }
+}
+body > *:not(.moving-light){ position: relative; z-index: 1; }
+
+/* ================= BODY & GENERAL ================= */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #0b1a2f, #1b2a4a, #2c3e6c);
+  color: #e0e6f0;
+  scroll-behavior: smooth;
+}
+
+/* ================= NAVIGATION ================= */
+nav {
+  background: rgba(0,0,0,0.6);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+nav ul { display: flex; justify-content: center; list-style: none; margin:0; padding:12px 0; gap:30px; }
+nav ul li a { color:#e0e6f0; text-decoration:none; font-weight:600; font-size:16px; transition:0.3s; }
+nav ul li a:hover { color:#d81b60; transform:scale(1.05); }
+
+/* ================= HEADER ================= */
+header {
+  background: linear-gradient(135deg, #3b0a6f, #6a1b9a);
+  padding: 150px 20px 60px 20px;
+  text-align: center;
+  box-shadow:0 5px 20px rgba(0,0,0,0.5);
+  position: relative;
+}
+header .profile {
+  width:140px; height:140px; border-radius:50%; object-fit:cover; margin-bottom:20px; border:3px solid #d81b60;
+  opacity:0; transform:translateY(-30px) scale(0.9); transition: all 1s ease-out;
+}
+header h1 { font-size:42px; letter-spacing:2px; margin:15px 0; color:#f0ebff; opacity:0; transform:translateY(-30px); transition:all 1s ease-out 0.2s;}
+header p { font-size:18px; opacity:0; transform:translateY(-20px); transition:all 1s ease-out 0.4s;}
+header .btn { background:linear-gradient(135deg,#8e24aa,#d81b60); color:#fff; padding:12px 25px; border-radius:30px; font-weight:bold; display:inline-block; margin-top:15px; box-shadow:0 4px 12px rgba(0,0,0,0.4); text-decoration:none; opacity:0; transform:translateY(20px); transition:all 1s ease-out 0.6s;}
+header .btn:hover { background: linear-gradient(135deg,#d81b60,#8e24aa); transform: scale(1.05);}
+header.show .profile, header.show h1, header.show p, header.show .btn { opacity:1; transform:translateY(0) scale(1); }
+
+/* Header & profile glow */
+header.glow { box-shadow:0 0 30px rgba(255,255,255,0.1),0 0 60px rgba(156,39,176,0.08),0 0 90px rgba(216,27,96,0.06); transition:0.3s;}
+header.glow h1, header.glow p, header.glow .btn, header.glow .profile { text-shadow:0 0 10px rgba(255,255,255,0.1),0 0 20px rgba(156,39,176,0.08); transition:0.3s;}
+.profile.glow { filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)) drop-shadow(0 0 15px rgba(156,39,176,0.08)); transition:0.3s; }
+
+/* ================= HEADINGS ================= */
+h2 { font-family:'Poppins',sans-serif; font-weight:800; font-size:32px; color:#9c27b0; margin-bottom:25px; text-transform:uppercase; letter-spacing:2px; text-shadow:2px 2px 8px rgba(0,0,0,0.4); border-bottom:3px solid #8e24aa; display:inline-block; padding-bottom:8px; }
+
+/* ================= ABOUT & SKILLS ================= */
+#about,#skills { width:80%; max-width:1100px; margin:60px auto; text-align:left; }
+#about p { font-size:17px; line-height:1.8; color:#dcdcff; }
+#skills ul.skills { display:flex; flex-wrap:wrap; gap:15px; padding-left:0; margin-top:15px; }
+#skills ul.skills li { background: linear-gradient(135deg,#7b1fa2,#512da8); color:#f0ebff; padding:12px 25px; border-radius:25px; font-weight:bold; transition:0.3s; }
+#skills ul.skills li:hover { transform:scale(1.1); background:linear-gradient(135deg,#512da8,#7b1fa2); }
+
+/* ================= PROJECTS ================= */
+.project-container { display:flex; justify-content:center; flex-wrap:wrap; gap:25px; }
+.project-card { background:linear-gradient(135deg,#3b0a6f,#6a1b9a); color:#e0e6f0; padding:25px; width:260px; border-radius:15px; transition:0.3s; box-shadow:0 8px 25px rgba(0,0,0,0.5); text-align:left;}
+.project-card h3 { color:#d81b60; margin-bottom:10px;}
+.project-card:hover { transform:translateY(-10px) scale(1.03); background:linear-gradient(135deg,#6a1b9a,#3b0a6f); }
+
+/* ================= EDUCATION ================= */
+.education { background:linear-gradient(135deg,#3b0a6f,#6a1b9a); color:#e0e6f0; margin:25px auto; padding:25px; border-radius:15px; width:65%; box-shadow:0 10px 25px rgba(0,0,0,0.5); transition:0.3s; text-align:left;}
+.education h3 { color:#d81b60; margin-bottom:10px;}
+.education:hover { transform:translateY(-5px) scale(1.02); background:linear-gradient(135deg,#6a1b9a,#3b0a6f); }
+
+/* ================= ACHIEVEMENTS ================= */
+ul.achievements li { text-align:left; padding-left:20px; border-left:4px solid #d81b60; margin:10px 0; background:linear-gradient(135deg,#3b0a6f,#6a1b9a); padding:15px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.5); }
+
+/* ================= FOOTER ================= */
+footer { background:#0b1a2f; padding:35px 20px; margin-top:40px; color:#e0e6f0; text-align:center;}
+footer a { color:#7b1fa2; text-decoration:none; font-weight:bold; transition:0.3s;}
+footer a:hover { color:#d81b60; transform:scale(1.05); }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:768px){ .project-container{flex-direction:column; align-items:center;} nav ul{flex-direction:column; gap:10px;} header{padding:120px 20px 40px 20px;} }
+
+/* ================= SCROLL ANIMATIONS ================= */
+.section { opacity:0; transform:translateY(40px); transition:all 0.8s ease-out; }
+.section.show { opacity:1; transform:translateY(0); }
+
+/* ================= STAGGERED ANIMATION ================= */
+.section .fade-item { opacity:0; transform:translateY(40px); transition:all 0.6s ease-out; }
+.section.show .fade-item { opacity:1; transform:translateY(0);}
+.section#skills.show .fade-item{ transition-delay:calc(var(--i)*0.1s);}
+.section#projects.show .fade-item{ transition-delay:calc(var(--i)*0.15s);}
+</style>
+</head>
+<body>
+
+<!-- MOVING LIGHT -->
+<div class="moving-light"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <ul>
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <canvas id="particle-canvas"></canvas>
+
+  <img src="images/profile.jpeg" class="profile" alt="Suriyalakshmi M">
+  <h1>Suriyalakshmi M</h1>
+  <p>Aspiring Data Analyst | Web Developer | AI Learner</p>
+  <a href="resume.pdf" class="btn" download>Download Resume</a>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <h2>About Me</h2>
+  <p class="fade-item">I am a motivated pre-final year B.Tech IT student passionate about Data Analysis, AI, IoT, and Web Development. I enjoy building practical solutions that solve real-world problems.</p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <h2>Skills</h2>
+  <ul class="skills">
+    <li class="fade-item" style="--i:0">Python</li>
+    <li class="fade-item" style="--i:1">C</li>
+    <li class="fade-item" style="--i:2">Java</li>
+    <li class="fade-item" style="--i:3">HTML</li>
+    <li class="fade-item" style="--i:4">CSS</li>
+    <li class="fade-item" style="--i:5">JavaScript</li>
+  </ul>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <h2>Projects</h2>
+  <div class="project-container">
+    <div class="project-card fade-item" style="--i:0">
+      <h3>Smart Bus Check-in Monitoring System</h3>
+      <p>IoT system using RFID and GPS to monitor bus entry and track live location in real-time.</p>
+    </div>
+    <div class="project-card fade-item" style="--i:1">
+      <h3>Smart Public Transport Helper</h3>
+      <p>Web platform helping passengers access bus routes, real-time updates, and transport info efficiently.</p>
+    </div>
+    <div class="project-card fade-item" style="--i:2">
+      <h3>Ullatchi Deepam Website</h3>
+      <p>Community awareness website sharing resources with intuitive design.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section">
+  <h2>Educational Qualification</h2>
+  <div class="education fade-item" style="--i:0">
+    <h3>B.Tech – Information Technology</h3>
+    <p><strong>College:</strong> IFET College of Engineering, Villupuram</p>
+    <p><strong>CGPA:</strong> 9.01</p>
+    <p><strong>Year:</strong> 2023 – 2027</p>
+  </div>
+  <div class="education fade-item" style="--i:1">
+    <h3>Higher Secondary Education (HSC)</h3>
+    <p><strong>School:</strong> Blue Star Higher Secondary School</p>
+    <p><strong>Score:</strong> 93%</p>
+    <p><strong>Year:</strong> 2023</p>
+  </div>
+  <div class="education fade-item" style="--i:2">
+    <h3>Secondary School (SSLC)</h3>
+    <p><strong>School:</strong> Sri Ramachandra Vidhyalaya High School</p>
+    <p><strong>Score:</strong> 85%</p>
+    <p><strong>Year:</strong> 2021</p>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="section">
+  <h2>Technical Events & Achievements</h2>
+  <ul class="achievements">
+    <li class="fade-item" style="--i:0">Technovation 2K24 – Workshop on Data Analytics and Visualization</li>
+    <li class="fade-item" style="--i:1">Vignan 25 – National Level Technical Symposium, Paper Presentation</li>
+    <li class="fade-item" style="--i:2">Technopan 25 – Technical Event</li>
+    <li class="fade-item" style="--i:3">Udhayam 25 – Paper Presentation</li>
+    <li class="fade-item" style="--i:4">Acetronix 2K24 – National Level Technical Symposium</li>
+    <li class="fade-item" style="--i:5">Sustainable Innovation Project Expo 2025 – IFET College of Engineering</li>
+  </ul>
+</section>
+
+<!-- CONNECT / FOOTER -->
+<footer id="connect" class="section">
+  <h2>Connect With Me</h2>
+  <p class="fade-item"><a href="https://github.com/suriyalakshmi053" target="_blank">GitHub</a></p>
+  <p class="fade-item"><a href="https://www.linkedin.com/in/suriyalakshmim" target="_blank">LinkedIn</a></p>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script>
+// Scroll reveal for sections
+const sections = document.querySelectorAll('.section');
+function revealOnScroll() {
+  const triggerBottom = window.innerHeight * 0.85;
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if(sectionTop < triggerBottom){
+      section.classList.add('show');
+    }
+  });
+}
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+// Header animation on load
+window.addEventListener('load', () => {
+  document.querySelector('header').classList.add('show');
+});
+
+// Header & profile glow on scroll
+const header = document.querySelector('header');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 50){
+    header.classList.add('glow');
+    document.querySelector('.profile').classList.add('glow');
+  } else {
+    header.classList.remove('glow');
+    document.querySelector('.profile').classList.remove('glow');
+  }
+});
+</script>
+<script>
+const canvas = document.getElementById("particle-canvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight * 0.7; // header height
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight * 0.7;
+});
+
+// Define particle properties
+class Particle {
+  constructor(x, y, size, speedX, speedY, color, text) {
+    this.x = x;
+    this.y = y;
+    this.size = size;
+    this.speedX = speedX;
+    this.speedY = speedY;
+    this.color = color;
+    this.text = text; // optional skill text
+  }
+
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+
+    // Loop around edges
+    if (this.x > canvas.width) this.x = 0;
+    if (this.x < 0) this.x = canvas.width;
+    if (this.y > canvas.height) this.y = 0;
+    if (this.y < 0) this.y = canvas.height;
+  }
+
+  draw() {
+    ctx.fillStyle = this.color;
+    ctx.font = `${this.size}px Arial`;
+    ctx.fillText(this.text, this.x, this.y);
+  }
+}
+
+// Tech skills to display
+const skills = ["Python", "AI", "Data Analysis", "Power BI", "Excel", "HTML", "CSS", "JS"];
+
+const particles = [];
+for (let i = 0; i < 40; i++) {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height;
+  const size = 14 + Math.random() * 6;
+  const speedX = -0.3 + Math.random() * 0.6;
+  const speedY = -0.3 + Math.random() * 0.6;
+  const color = `rgba(255,255,255,${0.2 + Math.random() * 0.3})`;
+  const text = skills[Math.floor(Math.random() * skills.length)];
+  particles.push(new Particle(x, y, size, speedX, speedY, color, text));
+}
+
+// Animate particles
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.update();
+    p.draw();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>

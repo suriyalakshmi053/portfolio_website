@@ -1,0 +1,377 @@
+header {
+  position: relative;
+  overflow: hidden; /* ensures particles don’t overflow header */
+}
+
+#particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* behind profile and text */
+}
+
+header .profile,
+header h1,
+header p,
+header .btn {
+  position: relative;
+  z-index: 1; /* content above particles */
+}
+/* ================= MOVING LIGHT EFFECT ================= */
+.moving-light {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08), transparent 50%);
+  pointer-events: none; /* doesn’t block clicks */
+  z-index: 0; /* behind everything */
+  animation: moveLight 15s linear infinite;
+}
+
+@keyframes moveLight {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(20%, 20%) rotate(180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+/* Make sure main content appears above */
+body > *:not(.moving-light) {
+  position: relative;
+  z-index: 1;
+}
+/* ================= HEADER & PROFILE GLOW ================= */
+header.glow {
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1),
+              0 0 60px rgba(156, 39, 176, 0.08),
+              0 0 90px rgba(216, 27, 96, 0.06);
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+header.glow h1,
+header.glow p,
+header.glow .btn,
+header.glow .profile {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1),
+               0 0 20px rgba(156, 39, 176, 0.08);
+  transition: text-shadow 0.3s ease-in-out;
+}
+
+.profile.glow {
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.1))
+          drop-shadow(0 0 15px rgba(156,39,176,0.08));
+  transition: filter 0.3s ease-in-out;
+}
+/* ================= BODY & GENERAL ================= */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #0b1a2f, #1b2a4a, #2c3e6c);
+    color: #e0e6f0;
+    scroll-behavior: smooth;
+}
+
+/* ================= NAVIGATION ================= */
+nav {
+    background: rgba(0,0,0,0.6);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 12px 0;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: #e0e6f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #d81b60;
+    transform: scale(1.05);
+}
+
+/* ================= HEADER ================= */
+header {
+    background: linear-gradient(135deg, #3b0a6f, #6a1b9a);
+    padding: 150px 20px 60px 20px; /* top padding to account for fixed nav */
+    text-align: center;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+header .profile {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #d81b60;
+}
+
+header h1 {
+    font-size: 42px;
+    letter-spacing: 2px;
+    margin: 15px 0;
+    color: #f0ebff;
+}
+
+header p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.btn {
+    background: linear-gradient(135deg, #8e24aa, #d81b60);
+    color: #fff;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.4);
+    transition: 0.3s;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, #d81b60, #8e24aa);
+    transform: scale(1.05);
+}
+
+/* ================= HEADINGS ================= */
+h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    color: #9c27b0;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    border-bottom: 3px solid #8e24aa;
+    display: inline-block;
+    padding-bottom: 8px;
+}
+
+/* ================= ABOUT & SKILLS ================= */
+#about, #skills {
+    width: 80%;
+    max-width: 1100px;
+    margin: 60px auto;
+    text-align: left;
+}
+
+#about p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #dcdcff;
+}
+
+#skills ul.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-left: 0;
+    margin-top: 15px;
+}
+
+#skills ul.skills li {
+    background: linear-gradient(135deg, #7b1fa2, #512da8);
+    color: #f0ebff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#skills ul.skills li:hover {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, #512da8, #7b1fa2);
+}
+
+/* ================= PROJECTS ================= */
+.project-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.project-card {
+    background: linear-gradient(135deg, #3b0a6f, #6a1b9a);
+    color: #e0e6f0;
+    padding: 25px;
+    width: 260px;
+    border-radius: 15px;
+    transition: 0.3s;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.5);
+    text-align: left;
+}
+
+.project-card h3 {
+    color: #d81b60;
+    margin-bottom: 10px;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    background: linear-gradient(135deg, #6a1b9a, #3b0a6f);
+}
+
+/* ================= EDUCATION ================= */
+.education {
+    background: linear-gradient(135deg, #3b0a6f, #6a1b9a);
+    color: #e0e6f0;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 15px;
+    width: 65%;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+    text-align: left;
+}
+
+.education h3 {
+    color: #d81b60;
+    margin-bottom: 10px;
+}
+
+.education:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: linear-gradient(135deg, #6a1b9a, #3b0a6f);
+}
+
+/* ================= ACHIEVEMENTS ================= */
+ul.achievements li {
+    text-align: left;
+    padding-left: 20px;
+    border-left: 4px solid #d81b60;
+    margin: 10px 0;
+    background: linear-gradient(135deg, #3b0a6f, #6a1b9a);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #0b1a2f;
+    padding: 35px 20px;
+    margin-top: 40px;
+    color: #e0e6f0;
+    text-align: center;
+}
+
+footer a {
+    color: #7b1fa2;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: #d81b60;
+    transform: scale(1.05);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .project-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    header {
+        padding: 120px 20px 40px 20px;
+    }
+}
+/* ================= SCROLL ANIMATIONS ================= */
+.section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-out;
+}
+
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ================= STAGGERED ANIMATION ================= */
+.section .fade-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease-out;
+}
+
+.section.show .fade-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section#skills.show .fade-item {
+  transition-delay: calc(var(--i) * 0.1s);
+}
+
+.section#projects.show .fade-item {
+  transition-delay: calc(var(--i) * 0.15s);
+}
+/* ================= HEADER ANIMATION ================= */
+header .profile {
+  opacity: 0;
+  transform: translateY(-30px) scale(0.9);
+  transition: all 1s ease-out;
+}
+
+header h1 {
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: all 1s ease-out 0.2s; /* delay after profile */
+}
+
+header p {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 1s ease-out 0.4s; /* delay after h1 */
+}
+
+header .btn {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease-out 0.6s; /* delay after p */
+}
+
+/* Show class triggers the animations */
+header.show .profile,
+header.show h1,
+header.show p,
+header.show .btn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
